@@ -2,434 +2,1093 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MARC ESTILOS - Urban Wear</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ Alma de Pumita · Sistema de Estrellas</title>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+    </script>
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-database-compat.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js">
+    </script>
     <style>
-        :root {
-            --negro: #0a0a0a;
-            --rosa: #ff0055;
-            --azul: #00ccff;
-            --blanco: #f0f0f0;
-        }
-
+        /* ========== ESTILOS GENERALES ========== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
         }
 
         body {
-            background-color: var(--negro);
-            color: var(--blanco);
             min-height: 100vh;
-            overflow-x: hidden;
+            background: radial-gradient(ellipse at bottom, #0b0f1a, #03050b);
+            color: #e0f0ff;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 20px;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(255, 0, 85, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(0, 204, 255, 0.1) 0%, transparent 50%),
-                var(--negro);
+            align-items: center;
+            padding: 16px;
+            overflow: hidden;
+            font-smooth: always;
         }
 
-        .logo {
-            font-size: clamp(3rem, 10vw, 8rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -3px;
-            margin-bottom: 20px;
-            animation: float 6s ease-in-out infinite;
-            text-shadow: 
-                0 0 10px rgba(255, 0, 85, 0.5),
-                0 0 20px rgba(255, 0, 85, 0.3),
-                0 0 30px rgba(255, 0, 85, 0.1);
+        /* ========== ALMA 3D (MEJORADA) ========== */
+        #alma-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 170px;
+            height: 220px;
+            z-index: 20;
+            pointer-events: none;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 255, 200, 0.08), rgba(0, 50, 80, 0.2));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 200, 0.25);
+            box-shadow: 0 0 60px rgba(0, 200, 255, 0.15), inset 0 0 60px rgba(0, 200, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            overflow: hidden;
         }
 
-        .logo span {
-            color: var(--rosa);
+        #alma-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 50%;
+        }
+
+        /* ========== APP PRINCIPAL ========== */
+        .app {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(12, 20, 35, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 28px 22px;
+            border: 1px solid rgba(0, 255, 200, 0.12);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(0, 200, 255, 0.04);
             position: relative;
-            display: inline-block;
-            animation: pulse 2s infinite;
+            z-index: 1;
+            max-height: 92vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #00ccbb transparent;
         }
 
-        .slogan {
-            font-size: clamp(1rem, 3vw, 1.5rem);
-            margin-bottom: 40px;
-            opacity: 0.8;
+        .app::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app::-webkit-scrollbar-thumb {
+            background: #00ccbb;
+            border-radius: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== LOGIN ========== */
+        #login-section {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        #login-section .logo {
+            font-size: 3.2rem;
+            display: block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 0 30px rgba(0, 200, 255, 0.2));
+        }
+
+        #login-section h1 {
+            font-size: 2.4rem;
             font-weight: 300;
             letter-spacing: 2px;
-            animation: fadeIn 2s ease-out;
+            color: #c8f0ff;
+            text-shadow: 0 0 30px rgba(0, 200, 255, 0.15);
         }
 
-        .cta-container {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            max-width: 500px;
+        #login-section h1 span {
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5e6d3, #d4af37, #f5e6d3);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 4s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        #login-section .sub {
+            font-size: 0.7rem;
+            color: #6a8a9a;
+            letter-spacing: 6px;
+            margin-top: -4px;
+            margin-bottom: 28px;
+        }
+
+        #login-section input {
             width: 100%;
-            margin-top: 30px;
+            max-width: 280px;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid #1a3a4a;
+            background: rgba(0, 0, 0, 0.3);
+            color: #e0f0ff;
+            font-size: 0.95rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            margin-bottom: 14px;
+            backdrop-filter: blur(4px);
         }
 
-        .btn {
-            position: relative;
-            padding: 18px 30px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 50px;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            z-index: 1;
+        #login-section input:focus {
+            border-color: #00ccbb;
+            box-shadow: 0 0 30px rgba(0, 204, 187, 0.15);
+        }
+
+        #login-section button {
+            padding: 14px 48px;
+            border-radius: 60px;
+            border: none;
+            background: linear-gradient(135deg, #00ccbb, #007799);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 30px rgba(0, 204, 187, 0.15);
+        }
+
+        #login-section button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 50px rgba(0, 204, 187, 0.3);
+        }
+
+        /* ========== DASHBOARD ========== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(0, 255, 200, 0.08);
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .user {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 12px;
+        }
+
+        .user .avatar {
+            font-size: 2rem;
+            background: rgba(0, 204, 187, 0.1);
+            padding: 4px 10px;
+            border-radius: 40px;
+            border: 1px solid rgba(0, 204, 187, 0.15);
+        }
+
+        .user .name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #d4e8ff;
+        }
+
+        .stars {
+            background: rgba(0, 204, 187, 0.08);
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(0, 204, 187, 0.15);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd966;
+            text-shadow: 0 0 20px rgba(255, 217, 102, 0.1);
+        }
+
+        .stars span {
+            font-size: 0.8rem;
+            color: #7a9aaa;
+            font-weight: 400;
+        }
+
+        /* ========== DIARIO ========== */
+        .diario {
+            background: rgba(0, 20, 35, 0.3);
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 255, 200, 0.06);
+        }
+
+        .diario h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #88ccdd;
+            margin-bottom: 4px;
+        }
+
+        .diario .info {
+            font-size: 0.65rem;
+            color: #5a8a9a;
+            margin-bottom: 12px;
+        }
+
+        .diario textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid #1a3a4a;
+            background: rgba(0, 0, 0, 0.2);
+            color: #e0f0ff;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 80px;
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .diario textarea:focus {
+            border-color: #00ccbb;
+            box-shadow: 0 0 20px rgba(0, 204, 187, 0.05);
+        }
+
+        .diario-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .diario-actions button {
+            padding: 8px 24px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, #00ccbb, #007799);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .diario-actions button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 204, 187, 0.15);
+        }
+
+        .diario-actions button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .diario-actions .hint {
+            color: #5a7a8a;
+            font-size: 0.65rem;
+        }
+
+        /* ========== TIENDA ========== */
+        .tienda {
+            margin-bottom: 20px;
+        }
+
+        .tienda h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #88ccdd;
+            margin-bottom: 14px;
+        }
+
+        .tienda-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
-            animation: slideUp 1s ease-out;
         }
 
-        .btn-catalog {
-            background: transparent;
-            color: var(--blanco);
-            border: 2px solid var(--azul);
-            box-shadow: 
-                0 0 15px rgba(0, 204, 255, 0.3),
-                inset 0 0 15px rgba(0, 204, 255, 0.1);
+        .tienda-item {
+            background: rgba(0, 20, 35, 0.25);
+            border-radius: 18px;
+            padding: 14px 10px;
+            border: 1px solid rgba(0, 255, 200, 0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
         }
 
-        .btn-catalog:hover {
-            transform: translateY(-5px);
-            box-shadow: 
-                0 10px 25px rgba(0, 204, 255, 0.5),
-                inset 0 0 20px rgba(0, 204, 255, 0.2);
-            animation: shake 0.5s ease-in-out;
+        .tienda-item:hover {
+            border-color: #00ccbb;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(0, 204, 187, 0.05);
         }
 
-        .btn-whatsapp {
-            background: transparent;
-            color: var(--blanco);
-            border: 2px solid #25D366;
-            box-shadow: 
-                0 0 15px rgba(37, 211, 102, 0.3),
-                inset 0 0 15px rgba(37, 211, 102, 0.1);
+        .tienda-item .emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 2px;
         }
 
-        .btn-whatsapp:hover {
-            transform: translateY(-5px);
-            box-shadow: 
-                0 10px 25px rgba(37, 211, 102, 0.5),
-                inset 0 0 20px rgba(37, 211, 102, 0.2);
-            animation: wiggle 0.8s ease-in-out;
+        .tienda-item .nombre {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #d4e8ff;
+            margin-bottom: 2px;
         }
 
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.7s ease;
-            z-index: -1;
+        .tienda-item .precio {
+            color: #ffd966;
+            font-size: 0.7rem;
+            font-weight: 700;
         }
 
-        .btn:hover::before {
-            left: 100%;
+        .tienda-item .precio span {
+            font-size: 0.55rem;
+            color: #7a9aaa;
+            font-weight: 400;
         }
 
-        .floating-elements {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: -1;
+        /* ========== HISTORIAL ========== */
+        .historial h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #88ccdd;
+            margin-bottom: 12px;
         }
 
-        .floating-element {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 50%;
-            animation: floatAround 15s infinite linear;
+        .historial-list {
+            max-height: 180px;
+            overflow-y: auto;
+            border-radius: 16px;
+            background: rgba(0, 10, 20, 0.2);
+            padding: 8px;
+            border: 1px solid rgba(0, 255, 200, 0.04);
         }
 
-        .element-1 {
-            width: 100px;
-            height: 100px;
-            top: 10%;
-            left: 10%;
-            animation-duration: 20s;
+        .historial-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(0, 255, 200, 0.04);
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+            gap: 4px;
         }
 
-        .element-2 {
-            width: 150px;
-            height: 150px;
-            top: 60%;
-            left: 80%;
-            animation-duration: 25s;
-            animation-delay: 2s;
+        .historial-item:last-child {
+            border-bottom: none;
         }
 
-        .element-3 {
-            width: 70px;
-            height: 70px;
-            top: 80%;
-            left: 20%;
-            animation-duration: 18s;
-            animation-delay: 5s;
+        .historial-item .badge {
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
-        .pulse-dot {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: var(--rosa);
-            border-radius: 50%;
-            animation: pulseDot 2s infinite;
+        .badge.pendiente {
+            background: rgba(170, 119, 51, 0.3);
+            color: #ffd966;
+        }
+        .badge.completado {
+            background: rgba(26, 106, 90, 0.3);
+            color: #88ddbb;
         }
 
-        .dot-1 {
-            top: 30%;
-            left: 15%;
+        .historial-item .completar-btn {
+            background: rgba(0, 204, 187, 0.15);
+            border: 1px solid rgba(0, 204, 187, 0.3);
+            color: #00ccbb;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .dot-2 {
-            top: 70%;
-            left: 85%;
-            background: var(--azul);
-            animation-delay: 1s;
+        .historial-item .completar-btn:hover {
+            background: #00ccbb;
+            color: #0a0f1e;
         }
 
-        /* Animaciones */
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            #alma-container {
+                width: 120px;
+                height: 160px;
+                bottom: 16px;
+                right: 16px;
             }
-            50% {
-                transform: translateY(-15px);
+            .app {
+                padding: 20px 14px;
             }
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-                text-shadow: 
-                    0 0 10px rgba(255, 0, 85, 0.5),
-                    0 0 20px rgba(255, 0, 85, 0.3);
+            .tienda-grid {
+                gap: 6px;
             }
-            50% {
-                transform: scale(1.05);
-                text-shadow: 
-                    0 0 15px rgba(255, 0, 85, 0.7),
-                    0 0 30px rgba(255, 0, 85, 0.5);
+            #login-section h1 {
+                font-size: 1.8rem;
             }
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+        @media (max-width: 420px) {
+            #alma-container {
+                width: 90px;
+                height: 120px;
+                bottom: 12px;
+                right: 12px;
             }
-            to {
-                opacity: 0.8;
-                transform: translateY(0);
+            .tienda-item .nombre {
+                font-size: 0.7rem;
             }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes shake {
-            0%, 100% {
-                transform: translateY(-5px) rotate(0);
-            }
-            25% {
-                transform: translateY(-5px) rotate(-2deg);
-            }
-            75% {
-                transform: translateY(-5px) rotate(2deg);
-            }
-        }
-
-        @keyframes wiggle {
-            0%, 100% {
-                transform: translateY(-5px) rotate(0);
-            }
-            25% {
-                transform: translateY(-5px) rotate(5deg);
-            }
-            50% {
-                transform: translateY(-5px) rotate(-5deg);
-            }
-            75% {
-                transform: translateY(-5px) rotate(5deg);
-            }
-        }
-
-        @keyframes floatAround {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(50px, 50px) rotate(90deg);
-            }
-            50% {
-                transform: translate(100px, 0) rotate(180deg);
-            }
-            75% {
-                transform: translate(50px, -50px) rotate(270deg);
-            }
-            100% {
-                transform: translate(0, 0) rotate(360deg);
-            }
-        }
-
-        @keyframes pulseDot {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.7;
-            }
-            50% {
-                transform: scale(1.5);
-                opacity: 1;
-            }
-        }
-
-        /* Efectos de partículas */
-        .particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-        }
-
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: particleFloat 20s infinite linear;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .cta-container {
-                max-width: 90%;
-            }
-            
-            .btn {
-                padding: 15px 25px;
-                font-size: 1rem;
+            .header {
+                flex-direction: column;
+                align-items: stretch;
             }
         }
     </style>
 </head>
 <body>
-    <div class="floating-elements">
-        <div class="floating-element element-1"></div>
-        <div class="floating-element element-2"></div>
-        <div class="floating-element element-3"></div>
-        <div class="pulse-dot dot-1"></div>
-        <div class="pulse-dot dot-2"></div>
-    </div>
 
-    <div class="particles" id="particles"></div>
+    <!-- ===== ALMA 3D (mejorada) ===== -->
+    <div id="alma-container"></div>
 
-    <h1 class="logo">MARC <span>ESTILOS</span></h1>
-    <p class="slogan">ESTILO URBANO • ACTITUD • EXPRESIÓN</p>
+    <!-- ===== APP ===== -->
+    <div class="app" id="app">
+        <!-- LOGIN -->
+        <div id="login-section">
+            <span class="logo">⚡</span>
+            <h1><span>Alma</span>·Pumita</h1>
+            <div class="sub">✦ SISTEMA DE ESTRELLAS ✦</div>
+            <input type="text" id="username-input" placeholder="Escribe tu nombre..." maxlength="20">
+            <br>
+            <button id="login-btn">🔥 INGRESAR</button>
+            <div style="margin-top:12px; font-size:0.6rem; color:#5a7a8a;">Solo tu nombre · sin contraseña</div>
+        </div>
 
-    <div class="cta-container">
-        <a href="https://drive.google.com/file/d/1X-hVv_ug0oLJ9xPkrjTTpm-DrY7Ngb_n/view?usp=drivesdk" class="btn btn-catalog" target="_blank">
-            <i class="fas fa-file-pdf"></i> VER CATÁLOGO PDF
-        </a>
-        
-        <a href="https://wa.me/51935021014?text=Hola,%20estoy%20interesado%20en%20Marc%20Estilos" class="btn btn-whatsapp" target="_blank">
-            <i class="fab fa-whatsapp"></i> HACER PEDIDO POR WHATSAPP
-        </a>
+        <!-- DASHBOARD -->
+        <div id="dashboard-section" class="hidden">
+            <div class="header">
+                <div class="user">
+                    <span class="avatar">🦭</span>
+                    <span class="name" id="display-name">Foquita</span>
+                </div>
+                <div class="stars"><span id="star-count">10</span> <span>⭐</span></div>
+            </div>
+
+            <!-- DIARIO -->
+            <div class="diario">
+                <h2>📖 Contarle tu día a Pumita</h2>
+                <div class="info" id="diario-info">1 diario al día · Gana ⭐ según longitud</div>
+                <textarea id="diario-text" placeholder="Escribe tu día... Pumita lo leerá ❤️"></textarea>
+                <div class="diario-actions">
+                    <button id="enviar-diario-btn">📨 Enviar</button>
+                    <span class="hint" id="diario-cooldown"></span>
+                </div>
+            </div>
+
+            <!-- TIENDA -->
+            <div class="tienda">
+                <h2>🛒 Acciones que Pumita hará por ti</h2>
+                <div class="tienda-grid" id="tienda-grid"></div>
+            </div>
+
+            <!-- HISTORIAL -->
+            <div class="historial">
+                <h2>📦 Historial de pedidos</h2>
+                <div class="historial-list" id="historial-list">
+                    <div style="color:#5a7a8a; text-align:center; padding:16px;">Aún no hay pedidos</div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-        // Crear partículas dinámicas
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 30;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('particle');
-                
-                // Tamaño y posición aleatorios
-                const size = Math.random() * 5 + 2;
-                const posX = Math.random() * 100;
-                const posY = Math.random() * 100;
-                const delay = Math.random() * 20;
-                const duration = Math.random() * 30 + 20;
-                
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${posX}%`;
-                particle.style.top = `${posY}%`;
-                particle.style.animationDelay = `${delay}s`;
-                particle.style.animationDuration = `${duration}s`;
-                
-                // Color aleatorio (rosa o azul)
-                const colors = ['rgba(255, 0, 85, 0.3)', 'rgba(0, 204, 255, 0.3)'];
-                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-                
-                particlesContainer.appendChild(particle);
+        // ============================================================
+        // 1. FIREBASE CONFIG (tuya)
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA9JF1dOdZ4ilDAktfBaFD76QVSg90m0R4",
+            authDomain: "mialma-ee25b.firebaseapp.com",
+            databaseURL: "https://mialma-ee25b-default-rtdb.firebaseio.com",
+            projectId: "mialma-ee25b",
+            storageBucket: "mialma-ee25b.firebasestorage.app",
+            messagingSenderId: "594631690873",
+            appId: "1:594631690873:web:6d068b70a02b9775d7e2a8",
+            measurementId: "G-S9DLHHGDGC"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const auth = firebase.auth();
+
+        // ============================================================
+        // 2. ACCIONES (¡MÁS Y MEJORES!)
+        // ============================================================
+        const ACCIONES = [
+            { id: 'bailar', nombre: 'Bailar el infinite', emoji: '💃', precio: 30 },
+            { id: 'chistes', nombre: 'Contar 5 chistes', emoji: '😂', precio: 20 },
+            { id: 'flores', nombre: 'Flores + chocolate', emoji: '🌹🍫', precio: 100 },
+            { id: 'enamorado', nombre: 'Ser tu enamorado', emoji: '💘', precio: 500 },
+            { id: 'carta', nombre: 'Carta de amor a mano', emoji: '💌', precio: 50 },
+            { id: 'videollamada', nombre: 'Videollamada sorpresa', emoji: '📹', precio: 80 },
+            { id: 'dedicacion', nombre: 'Dedicación en redes', emoji: '📱', precio: 40 },
+            { id: 'masaje', nombre: 'Masaje de 15 min', emoji: '💆', precio: 60 },
+            { id: 'cocinar', nombre: 'Cocinar tu plato favorito', emoji: '🍳', precio: 120 },
+            { id: 'poema', nombre: 'Poema personalizado', emoji: '📝', precio: 45 },
+            { id: 'playlist', nombre: 'Playlist especial', emoji: '🎵', precio: 35 },
+            { id: 'sombra', nombre: 'Ser tu sombra 1 día', emoji: '🌑', precio: 150 },
+            { id: 'dibujo', nombre: 'Dibujo de ti', emoji: '🎨', precio: 70 },
+            { id: 'pelicula', nombre: 'Noche de película', emoji: '🎬', precio: 90 }
+        ];
+
+        // ============================================================
+        // 3. ESTADO
+        // ============================================================
+        let currentUser = null;
+        let currentUserId = null;
+
+        // ============================================================
+        // 4. UI
+        // ============================================================
+        function mostrarDashboard() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.remove('hidden');
+        }
+
+        function actualizarEstrellas(cant) {
+            document.getElementById('star-count').textContent = cant || 0;
+        }
+
+        function renderTienda() {
+            const grid = document.getElementById('tienda-grid');
+            grid.innerHTML = '';
+            ACCIONES.forEach(acc => {
+                const div = document.createElement('div');
+                div.className = 'tienda-item';
+                div.innerHTML =
+                    `<span class="emoji">${acc.emoji}</span><div class="nombre">${acc.nombre}</div><div class="precio">${acc.precio} <span>⭐</span></div>`;
+                div.addEventListener('click', () => comprarAccion(acc));
+                grid.appendChild(div);
+            });
+        }
+
+        function renderHistorial(pedidos) {
+            const list = document.getElementById('historial-list');
+            if (!pedidos || Object.keys(pedidos).length === 0) {
+                list.innerHTML = `<div style="color:#5a7a8a; text-align:center; padding:16px;">Aún no hay pedidos</div>`;
+                return;
+            }
+            list.innerHTML = '';
+            const pedidosArray = Object.keys(pedidos).map(key => ({ id: key, ...pedidos[key] }));
+            pedidosArray.sort((a, b) => (b.fecha || 0) - (a.fecha || 0));
+
+            pedidosArray.forEach((ped) => {
+                const item = document.createElement('div');
+                item.className = 'historial-item';
+                const estadoClass = ped.estado === 'completado' ? 'completado' : 'pendiente';
+                const estadoLabel = ped.estado === 'completado' ? '✅ Completado' : '⏳ Pendiente';
+                const fechaStr = ped.fecha ? new Date(ped.fecha).toLocaleDateString() : '';
+                let completarBtn = '';
+                if (currentUser && currentUser.nombre === 'Pumita' && ped.estado !== 'completado') {
+                    completarBtn = `<button class="completar-btn" data-pedido-id="${ped.id}">✔ Completar</button>`;
+                }
+                item.innerHTML = `
+                        <div>
+                            <strong>${ped.accionNombre}</strong> (${ped.precio}⭐)
+                            <br>
+                            <span class="badge ${estadoClass}">${estadoLabel}</span>
+                            <span style="font-size:0.6rem; color:#5a7a8a;">${fechaStr}</span>
+                        </div>
+                        ${completarBtn}
+                    `;
+                list.appendChild(item);
+
+                const btn = item.querySelector('.completar-btn');
+                if (btn) {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const pedidoId = btn.dataset.pedidoId;
+                        completarPedido(pedidoId);
+                    });
+                }
+            });
+        }
+
+        // ============================================================
+        // 5. FIREBASE
+        // ============================================================
+        function cargarUsuario(uid) {
+            return db.ref('users/' + uid).once('value').then(snapshot => {
+                const data = snapshot.val();
+                if (data) {
+                    currentUser = { ...data, uid };
+                    currentUserId = uid;
+                    document.getElementById('display-name').textContent = data.nombre || 'Foquita';
+                    actualizarEstrellas(data.estrellas || 0);
+                    escucharPedidos(uid);
+                    return true;
+                } else {
+                    const nombre = document.getElementById('username-input').value.trim() || 'Foquita';
+                    const newUser = { nombre, estrellas: 10, ultimoDiario: 0 };
+                    return db.ref('users/' + uid).set(newUser).then(() => {
+                        currentUser = { ...newUser, uid };
+                        currentUserId = uid;
+                        document.getElementById('display-name').textContent = nombre;
+                        actualizarEstrellas(10);
+                        escucharPedidos(uid);
+                        return true;
+                    });
+                }
+            });
+        }
+
+        function escucharPedidos(uid) {
+            const pedidosRef = db.ref('pedidos/' + uid);
+            pedidosRef.on('value', (snapshot) => {
+                const data = snapshot.val();
+                renderHistorial(data);
+            });
+        }
+
+        // ============================================================
+        // 6. DIARIO
+        // ============================================================
+        function calcularEstrellas(texto) {
+            const len = texto.length;
+            if (len < 10) return 0;
+            if (len < 200) return 3;
+            if (len < 500) return 6;
+            if (len < 1000) return 10;
+            return 15;
+        }
+
+        function puedeEnviarDiario() {
+            if (!currentUser) return false;
+            const ahora = Date.now();
+            const ultimo = currentUser.ultimoDiario || 0;
+            return (ahora - ultimo) >= 24 * 60 * 60 * 1000;
+        }
+
+        function tiempoRestante() {
+            if (!currentUser) return '';
+            const ultimo = currentUser.ultimoDiario || 0;
+            const ahora = Date.now();
+            const diff = ahora - ultimo;
+            const horas = 24 - (diff / (1000 * 60 * 60));
+            if (horas <= 0) return '✅ Ya puedes enviar';
+            const h = Math.floor(horas);
+            const m = Math.floor((horas - h) * 60);
+            return `⏳ ${h}h ${m}m`;
+        }
+
+        async function enviarDiario() {
+            if (!currentUser) return alert('Inicia sesión primero');
+            if (!puedeEnviarDiario()) {
+                alert('Solo 1 diario al día. Espera 24h.');
+                return;
+            }
+            const texto = document.getElementById('diario-text').value.trim();
+            if (texto.length < 10) {
+                alert('Mínimo 10 caracteres.');
+                return;
+            }
+            const estrellasGanadas = calcularEstrellas(texto);
+            if (estrellasGanadas === 0) {
+                alert('Escribe más para ganar ⭐');
+                return;
+            }
+
+            try {
+                const diarioRef = db.ref('diarios/' + currentUserId).push();
+                await diarioRef.set({
+                    texto: texto,
+                    fecha: Date.now(),
+                    estrellasGanadas: estrellasGanadas
+                });
+
+                const nuevasEstrellas = (currentUser.estrellas || 0) + estrellasGanadas;
+                await db.ref('users/' + currentUserId).update({
+                    estrellas: nuevasEstrellas,
+                    ultimoDiario: Date.now()
+                });
+                currentUser.estrellas = nuevasEstrellas;
+                currentUser.ultimoDiario = Date.now();
+                actualizarEstrellas(nuevasEstrellas);
+                document.getElementById('diario-text').value = '';
+                actualizarInfoDiario();
+
+                alert(`✅ +${estrellasGanadas} ⭐. Pumita lo verá en Firebase.`);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al guardar el diario.');
             }
         }
-        
-        // Efecto de escritura para el slogan
-        function typeWriterEffect() {
-            const slogan = document.querySelector('.slogan');
-            const text = slogan.textContent;
-            slogan.textContent = '';
-            
-            let i = 0;
-            const typeInterval = setInterval(() => {
-                if (i < text.length) {
-                    slogan.textContent += text.charAt(i);
-                    i++;
-                } else {
-                    clearInterval(typeInterval);
-                }
-            }, 100);
+
+        function actualizarInfoDiario() {
+            const cooldownEl = document.getElementById('diario-cooldown');
+            if (currentUser) {
+                cooldownEl.textContent = tiempoRestante();
+                document.getElementById('enviar-diario-btn').disabled = !puedeEnviarDiario();
+            }
         }
-        
-        // Inicializar efectos cuando la página cargue
-        window.addEventListener('load', () => {
-            createParticles();
-            // typeWriterEffect(); // Descomenta si quieres el efecto de máquina de escribir
+
+        // ============================================================
+        // 7. TIENDA Y PEDIDOS
+        // ============================================================
+        async function comprarAccion(accion) {
+            if (!currentUser) return alert('Inicia sesión');
+            if (currentUser.estrellas < accion.precio) {
+                alert(`❌ Necesitas ${accion.precio} ⭐`);
+                return;
+            }
+            if (!confirm(`¿Comprar "${accion.nombre}" por ${accion.precio} ⭐?`)) return;
+
+            try {
+                const nuevasEstrellas = currentUser.estrellas - accion.precio;
+                await db.ref('users/' + currentUserId).update({ estrellas: nuevasEstrellas });
+                currentUser.estrellas = nuevasEstrellas;
+                actualizarEstrellas(nuevasEstrellas);
+
+                const pedidoRef = db.ref('pedidos/' + currentUserId).push();
+                await pedidoRef.set({
+                    accionId: accion.id,
+                    accionNombre: accion.nombre,
+                    precio: accion.precio,
+                    estado: 'pendiente',
+                    fecha: Date.now()
+                });
+
+                alert(`✅ "${accion.nombre}" comprada. Pumita lo cumplirá.`);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al comprar.');
+            }
+        }
+
+        async function completarPedido(pedidoId) {
+            if (!currentUser || currentUser.nombre !== 'Pumita') {
+                alert('Solo Pumita puede completar.');
+                return;
+            }
+            if (!confirm('¿Completar este pedido?')) return;
+
+            try {
+                await db.ref('pedidos/' + currentUserId + '/' + pedidoId).update({
+                    estado: 'completado',
+                    fechaCompletado: Date.now()
+                });
+                alert('✅ Pedido completado.');
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al completar.');
+            }
+        }
+
+        // ============================================================
+        // 8. LOGIN CON FIREBASE AUTH
+        // ============================================================
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const nombre = document.getElementById('username-input').value.trim();
+            if (!nombre) { alert('Escribe tu nombre'); return; }
+
+            auth.signInAnonymously()
+                .then((userCredential) => {
+                    const uid = userCredential.user.uid;
+                    localStorage.setItem('ritual_nombre', nombre);
+                    localStorage.setItem('ritual_uid', uid);
+                    return cargarUsuario(uid);
+                })
+                .then(() => {
+                    renderTienda();
+                    actualizarInfoDiario();
+                    mostrarDashboard();
+                    iniciarAlma3D();
+                })
+                .catch((error) => {
+                    console.error('Login error:', error);
+                    alert('Error al iniciar sesión.');
+                });
         });
-        
-        // Efecto de interacción con los botones
-        document.querySelectorAll('.btn').forEach(button => {
-            button.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-5px) scale(1.05)';
+
+        // ============================================================
+        // 9. AUTO-LOGIN
+        // ============================================================
+        (function autoLogin() {
+            const nombre = localStorage.getItem('ritual_nombre');
+            const uid = localStorage.getItem('ritual_uid');
+            if (nombre && uid) {
+                document.getElementById('username-input').value = nombre;
+                auth.signInAnonymously()
+                    .then((userCredential) => {
+                        const newUid = userCredential.user.uid;
+                        if (newUid !== uid) {
+                            localStorage.setItem('ritual_uid', newUid);
+                        }
+                        return cargarUsuario(newUid);
+                    })
+                    .then(() => {
+                        renderTienda();
+                        actualizarInfoDiario();
+                        mostrarDashboard();
+                        iniciarAlma3D();
+                    })
+                    .catch(() => console.warn('Auto-login fallido'));
+            }
+        })();
+
+        // ============================================================
+        // 10. ALMA 3D MEJORADA (con detalles y calidad)
+        // ============================================================
+        let scene, camera, renderer;
+        let animationId = null;
+        let group;
+
+        function iniciarAlma3D() {
+            if (animationId) return;
+
+            const container = document.getElementById('alma-container');
+            if (!container) return;
+            const width = container.clientWidth || 170;
+            const height = container.clientHeight || 220;
+
+            // ESCENA con fondo sutil
+            scene = new THREE.Scene();
+            scene.background = null;
+
+            // CÁMARA
+            camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 1000);
+            camera.position.set(0, 1.6, 5.2);
+            camera.lookAt(0, 0.5, 0);
+
+            // RENDERER (alta calidad)
+            renderer = new THREE.WebGLRenderer({
+                antialias: true,
+                alpha: true,
+                powerPreference: "high-performance"
             });
-            
-            button.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0) scale(1)';
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
+            container.appendChild(renderer.domElement);
+
+            // LUCES (más dramáticas)
+            const ambient = new THREE.AmbientLight(0x334466, 0.5);
+            scene.add(ambient);
+
+            const keyLight = new THREE.DirectionalLight(0x88ddff, 1.8);
+            keyLight.position.set(3, 4, 5);
+            scene.add(keyLight);
+
+            const fillLight = new THREE.DirectionalLight(0xffaa66, 0.6);
+            fillLight.position.set(-3, 1, -2);
+            scene.add(fillLight);
+
+            const rimLight = new THREE.DirectionalLight(0x00ccbb, 0.8);
+            rimLight.position.set(0, 2, -4);
+            scene.add(rimLight);
+
+            // GRUPO PRINCIPAL (escala reducida)
+            group = new THREE.Group();
+            group.scale.set(0.65, 0.65, 0.65);
+
+            // ---- SILUETA DE PUMITA (más detallada) ----
+            const skinColor = 0x88ddff;
+            const emissiveColor = 0x004466;
+
+            // Cabeza (esfera suave)
+            const headGeo = new THREE.SphereGeometry(0.32, 32, 32);
+            const headMat = new THREE.MeshStandardMaterial({ color: skinColor, emissive: emissiveColor, roughness: 0.25,
+                metalness: 0.1 });
+            const head = new THREE.Mesh(headGeo, headMat);
+            head.position.y = 1.7;
+            group.add(head);
+
+            // Torso (más estilizado)
+            const torsoGeo = new THREE.CylinderGeometry(0.38, 0.30, 0.75, 12);
+            const torsoMat = new THREE.MeshStandardMaterial({ color: skinColor, emissive: emissiveColor, roughness: 0.3,
+                metalness: 0.05 });
+            const torso = new THREE.Mesh(torsoGeo, torsoMat);
+            torso.position.y = 1.15;
+            group.add(torso);
+
+            // Brazos (con curvatura)
+            const armGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.55, 8);
+            const armMat = new THREE.MeshStandardMaterial({ color: skinColor, emissive: emissiveColor, roughness: 0.3 });
+            const leftArm = new THREE.Mesh(armGeo, armMat);
+            leftArm.position.set(-0.48, 1.35, 0);
+            leftArm.rotation.z = 0.4;
+            leftArm.rotation.x = -0.1;
+            group.add(leftArm);
+            const rightArm = new THREE.Mesh(armGeo, armMat);
+            rightArm.position.set(0.48, 1.35, 0);
+            rightArm.rotation.z = -0.4;
+            rightArm.rotation.x = 0.1;
+            group.add(rightArm);
+
+            // Piernas
+            const legGeo = new THREE.CylinderGeometry(0.09, 0.07, 0.55, 8);
+            const legMat = new THREE.MeshStandardMaterial({ color: skinColor, emissive: emissiveColor, roughness: 0.3 });
+            const leftLeg = new THREE.Mesh(legGeo, legMat);
+            leftLeg.position.set(-0.16, 0.4, 0);
+            leftLeg.rotation.x = 0.05;
+            group.add(leftLeg);
+            const rightLeg = new THREE.Mesh(legGeo, legMat);
+            rightLeg.position.set(0.16, 0.4, 0);
+            rightLeg.rotation.x = -0.05;
+            group.add(rightLeg);
+
+            // ---- EFECTO "ALMA" (partículas brillantes) ----
+            const particleCount = 400;
+            const particlesGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                const radius = 1.2 + Math.random() * 0.9;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.random() * Math.PI * 2;
+                positions[i * 3] = Math.sin(theta) * Math.cos(phi) * radius;
+                positions[i * 3 + 1] = Math.sin(theta) * Math.sin(phi) * radius + 0.8;
+                positions[i * 3 + 2] = Math.cos(theta) * radius;
+                const color = new THREE.Color().setHSL(0.55 + Math.random() * 0.2, 0.9, 0.55 + Math.random() * 0.3);
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particlesGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            const particlesMat = new THREE.PointsMaterial({
+                size: 0.06,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending,
+                vertexColors: true,
+                sizeAttenuation: true
             });
-        });
+            const particles = new THREE.Points(particlesGeo, particlesMat);
+            group.add(particles);
+
+            // ---- TEXTO 3D (sprites de alta calidad) ----
+            function createTextSprite(text, color = '#ffdd88', size = 0.5) {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 512;
+                canvas.height = 100;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.font = 'Bold 44px "Segoe UI", "Poppins", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = 'rgba(0,0,0,0.9)';
+                ctx.shadowBlur = 20;
+                // Degradado en el texto
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+                grad.addColorStop(0, color);
+                grad.addColorStop(1, '#ffffff');
+                ctx.fillStyle = grad;
+                ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.needsUpdate = true;
+                const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false,
+                    depthTest: true });
+                const sprite = new THREE.Sprite(material);
+                sprite.scale.set(size * 3.2, size * 0.7, 1);
+                return sprite;
+            }
+
+            const nameSprite = createTextSprite('Kevin B. G. Zelada', '#ffdd88', 0.65);
+            nameSprite.position.set(0, 2.6, 0);
+            group.add(nameSprite);
+
+            const ageSprite = createTextSprite('18 · Masculino', '#88ddff', 0.45);
+            ageSprite.position.set(0, 2.0, 0);
+            group.add(ageSprite);
+
+            const passionSprite = createTextSprite('🔥 Pasión: Programación', '#ff8866', 0.5);
+            passionSprite.position.set(0, -0.1, 0);
+            group.add(passionSprite);
+
+            // ---- LÍNEA DE LUZ (glow) ----
+            const glowGeo = new THREE.TorusGeometry(0.9, 0.02, 16, 60);
+            const glowMat = new THREE.MeshBasicMaterial({ color: 0x00ccbb, transparent: true, opacity: 0.2 });
+            const glowRing = new THREE.Mesh(glowGeo, glowMat);
+            glowRing.position.y = 0.8;
+            glowRing.rotation.x = Math.PI / 2;
+            group.add(glowRing);
+
+            scene.add(group);
+
+            // ---- ANIMACIÓN ----
+            function animate() {
+                animationId = requestAnimationFrame(animate);
+                if (group) {
+                    group.rotation.y += 0.006;
+                    group.rotation.x = Math.sin(Date.now() * 0.0002) * 0.04;
+                    particles.rotation.y += 0.002;
+                    particles.rotation.x += 0.001;
+                    glowRing.rotation.z += 0.01;
+                }
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // ---- REDIMENSIONAR ----
+            const resizeObserver = new ResizeObserver(() => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                if (camera) {
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                }
+                if (renderer) {
+                    renderer.setSize(w, h);
+                }
+            });
+            resizeObserver.observe(container);
+        }
+
+        // Iniciar animación si ya está logueado
+        if (!document.getElementById('login-section').classList.contains('hidden')) {
+            // no hacer nada, se inicia con login
+        } else {
+            setTimeout(iniciarAlma3D, 400);
+        }
+
+        // Eventos
+        document.getElementById('enviar-diario-btn').addEventListener('click', enviarDiario);
+        setInterval(actualizarInfoDiario, 30000);
+
+        console.log('✨ Alma·Pumita (mejorada) cargada.');
     </script>
+
 </body>
 </html>
